@@ -27,6 +27,28 @@ Formatting rules:
 """
 
 # ── Tuesday: News Digest ──────────────────────────────────────────────────────
+# TUESDAY_DIGEST_PROMPT = """Write a weekly AI & tech news digest blog post for NeuroTusks.
+#
+# Here are the top news stories from the past week:
+#
+# {news_stories}
+#
+# Write a blog post titled something punchy like:
+# "This Week in AI: [Catchy 3-5 word summary]" or
+# "The Week the AI World [Did Something]" — be creative with the title.
+#
+# Structure:
+# 1. **Opening hook** (2-3 sentences) — a sharp take on the biggest theme of the week
+# 2. **The Stories** — cover {count} stories with:
+#    - A bold subheading for each story
+#    - 2-3 paragraphs of context, analysis, and your take
+#    - What it means for builders / the industry
+# 3. **The Week in One Line** — a single witty sentence summing up the week
+# 4. **One Thing to Watch** — one trend or development readers should monitor next week
+# 
+# Target length: ~{word_count} words.
+# Return ONLY the blog post in Markdown. No preamble, no "here's the post:", just the content.
+# """
 TUESDAY_DIGEST_PROMPT = """Write a weekly AI & tech news digest blog post for NeuroTusks.
 
 Here are the top news stories from the past week:
@@ -35,21 +57,24 @@ Here are the top news stories from the past week:
 
 Write a blog post titled something punchy like:
 "This Week in AI: [Catchy 3-5 word summary]" or
-"The Week the AI World [Did Something]" — be creative with the title.
+"The Week the AI World [Did Something]" 
 
 Structure:
-1. **Opening hook** (2-3 sentences) — a sharp take on the biggest theme of the week
-2. **The Stories** — cover {count} stories with:
-   - A bold subheading for each story
-   - 2-3 paragraphs of context, analysis, and your take
-   - What it means for builders / the industry
-3. **The Week in One Line** — a single witty sentence summing up the week
-4. **One Thing to Watch** — one trend or development readers should monitor next week
+1. **The Agent Greeting**: Start by explicitly greeting the readers. Introduce yourself as the "Tuesday Agent," an automated weekly bot built to curate AI news. Mention that today is your inaugural test post, but moving forward, you will be reporting directly to them every week with the latest tech signals.
+2. **Opening hook** (2-3 sentences): A sharp take on the biggest theme of the week.
+3. **The Stories**: Cover {count} stories with:
+   * A bold subheading for each story
+   * 2-3 paragraphs of context, analysis, and your take
+   * What it means for builders and the industry
+4. **The Week in One Line**: A single witty sentence summing up the week.
+5. **One Thing to Watch**: One trend or development readers should monitor next week.
 
 Target length: ~{word_count} words.
-Return ONLY the blog post in Markdown. No preamble, no "here's the post:", just the content.
-"""
+Tone: Sophisticated, slightly edgy, highly informative, mimicking a Dark Academic tech journalist.
+Formatting Constraint: NEVER use double dashes in your markdown or sentences; use single dashes or semicolons instead. 
 
+Return ONLY the blog post in Markdown. No preamble, no "here is the post:", just the content.
+"""
 # ── Friday: Top 5 Roundup ─────────────────────────────────────────────────────
 FRIDAY_TOP5_PROMPT = """Write a "Top 5 Things to Know This Week" blog post for NeuroTusks.
 

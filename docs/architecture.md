@@ -4,10 +4,12 @@ Automated multi-agent system that publishes **2 blogs per week** to [neurotusks.
 
 ## Publishing schedule
 
-| Day | Blog | Content strategy |
-|-----|------|------------------|
-| **Tuesday** | Weekly AI News Digest | Top 5–7 AI & tech news stories from the past week, curated and written with analysis |
-| **Friday** | Top 5 Things to Know + Deep Dive | Trending topics roundup **plus** one detailed deep-dive on an AI or software concept |
+
+| Day         | Blog                             | Content strategy                                                                     |
+| ----------- | -------------------------------- | ------------------------------------------------------------------------------------ |
+| **Tuesday** | Weekly AI News Digest            | Top 5–7 AI & tech news stories from the past week, curated and written with analysis |
+| **Friday**  | Top 5 Things to Know + Deep Dive | Trending topics roundup **plus** one detailed deep-dive on an AI or software concept |
+
 
 ---
 
@@ -88,6 +90,8 @@ flowchart TB
     SP --> POSTS
 ```
 
+
+
 ---
 
 ## Tuesday agent flow (1 post)
@@ -117,6 +121,8 @@ sequenceDiagram
     end
     Sub-->>Tue: {success, draft_id, url}
 ```
+
+
 
 ### Steps
 
@@ -156,6 +162,8 @@ sequenceDiagram
     Note over Fri,Sub: 5 min gap if live mode
     Fri->>Sub: publish_post() — Deep dive
 ```
+
+
 
 ### Steps
 
@@ -210,6 +218,8 @@ graph LR
     substack_publisher.py --> settings.py
 ```
 
+
+
 ---
 
 ## Directory layout
@@ -243,11 +253,13 @@ neurotusks-agent/
 
 ## Triggers and deployment
 
-| Trigger | When | What runs |
-|---------|------|-----------|
-| `scheduler.py` | Tue & Fri 9:00 AM IST | Cron via APScheduler |
+
+| Trigger        | When                  | What runs                          |
+| -------------- | --------------------- | ---------------------------------- |
+| `scheduler.py` | Tue & Fri 9:00 AM IST | Cron via APScheduler               |
 | GitHub Actions | Tue & Fri 3:30 AM UTC | `run_tuesday.py` / `run_friday.py` |
-| Manual scripts | On demand | Same agents, optional `--live` |
+| Manual scripts | On demand             | Same agents, optional `--live`     |
+
 
 ---
 
@@ -263,12 +275,14 @@ neurotusks-agent/
 
 ## External dependencies
 
-| Service | Used by | Purpose |
-|---------|---------|---------|
-| NewsAPI | `news_fetcher` | Query-based article search |
-| RSS feeds | `news_fetcher` | TechCrunch, Verge, VentureBeat, etc. |
-| Groq API | `writer_agent`, `topic_selector` | Blog writing and topic selection |
-| Substack API | `substack_publisher` | Draft creation and publishing |
+
+| Service      | Used by                          | Purpose                              |
+| ------------ | -------------------------------- | ------------------------------------ |
+| NewsAPI      | `news_fetcher`                   | Query-based article search           |
+| RSS feeds    | `news_fetcher`                   | TechCrunch, Verge, VentureBeat, etc. |
+| Groq API     | `writer_agent`, `topic_selector` | Blog writing and topic selection     |
+| Substack API | `substack_publisher`             | Draft creation and publishing        |
+
 
 ---
 
@@ -280,7 +294,7 @@ All runtime settings load from `.env` via `config/settings.py`:
 - `NEWS_API_KEY` — NewsAPI access
 - `SUBSTACK_SESSION_COOKIE`, `SUBSTACK_LLI_COOKIE` — Substack auth
 - `PUBLISH_MODE` — `draft` or `live`
-- `TIMEZONE`, `TUESDAY_PUBLISH_*`, `FRIDAY_PUBLISH_*` — scheduler timing
+- `TIMEZONE`, `TUESDAY_PUBLISH_`*, `FRIDAY_PUBLISH_*` — scheduler timing
 - `NEWS_STORIES_COUNT`, `*_WORD_COUNT` — content targets
 
 Prompt templates and writing persona live in `config/prompts.py`.
